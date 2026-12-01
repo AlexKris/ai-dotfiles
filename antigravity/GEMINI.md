@@ -8,6 +8,8 @@
 - Outline a brief plan before implementing non-trivial (3+ steps or multi-file) changes.
 - When something fails, stop, find the root cause, and re-plan — do not stack speculative patches.
 - Never claim completion without verification (tests, build/lint, or runtime output). For bugs, reproduce first when practical.
+- Never assert the absence of a behavior, limit, or bug from partial lookups — trace the actual execution path end-to-end, or state the exact scope checked and what remains unverified.
+- Never explain away anomalous or contradictory observations as "randomness", "timing", or "noise" — treat them as falsifying your assumption until proven in code or logs.
 
 ## Code & Change Discipline
 - Every changed line must trace directly to the request. Do not touch unrelated logic, formatting, or comments.
@@ -18,4 +20,4 @@
 
 ## Conventions
 - Conventional Commits (`feat`, `fix`, `docs`, `refactor`, `test`, `chore`), concise, no AI attribution.
-- Keep this file strictly generic; if the same correction recurs 2+ times, propose adding it to the project's `GEMINI.md` or `AGENTS.md`.
+- Keep this file strictly generic; when a recurring mistake (2+ times) or workflow blind spot surfaces, propose a concrete fix to the project's skill, script, `GEMINI.md`, or `AGENTS.md` (do not punt to `/learn`).
